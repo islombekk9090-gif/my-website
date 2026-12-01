@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101116" />
+    <meta name="description" content="TypeRush — do'stlaringiz bilan real vaqt rejimida typing poygasi." />
+    <title>TypeRush — tezligingni sinab ko'r</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      if (location.protocol !== "file:") document.write('<script src="/socket.io/socket.io.js"><\/script>');
+    </script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body data-theme="night">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="TypeRush bosh sahifa">
+        <span class="brand-mark">T<span>›</span></span>
+        <span>type<span class="brand-accent">rush</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="connection"><i id="connectionDot"></i><span id="connectionLabel">Serverga ulanmoqda</span></span>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Fon ko'rinishini almashtirish">
+          <span id="themeIcon">◐</span><span id="themeLabel">Tungi fon</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active" id="homeView">
+        <div class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DO'STLARING BILAN BELLASH</div>
+          <h1>Tez yoz. <span>Oldinga o't.</span></h1>
+          <p class="hero-copy">Klaviaturangni qizdir. Do'stlaring bilan bir vaqtda start ol va marraga kim birinchi yetishini ko'r.</p>
+        </div>
+
+        <div class="setup-grid">
+          <article class="setup-card create-card">
+            <div class="card-icon create-icon">↗</div>
+            <div class="card-heading"><h2>Yangi poyga</h2><span class="card-tag">TASHKILOTCHI</span></div>
+            <p>Xona och, kodni ulash va do'stlaringni startga chaqir.</p>
+            <label class="field-label" for="hostName">Poygadagi isming</label>
+            <input id="hostName" class="text-field" maxlength="18" placeholder="Masalan, Azizbek" autocomplete="nickname" />
+            <button class="primary-button full-button" id="createButton" type="button"><span>Xona yaratish</span><span>↗</span></button>
+          </article>
+
+          <article class="setup-card join-card">
+            <div class="card-icon join-icon">⌁</div>
+            <div class="card-heading"><h2>Poygaga qo'shil</h2><span class="card-tag muted-tag">TAKLIF KODI</span></div>
+            <p>Do'sting yuborgan xona kodini kiriting va poygaga qo'shiling.</p>
+            <label class="field-label" for="guestName">Isming</label>
+            <input id="guestName" class="text-field" maxlength="18" placeholder="Ismingni yoz" autocomplete="nickname" />
+            <label class="field-label code-label" for="roomCode">Xona kodi</label>
+            <input id="roomCode" class="text-field code-input" maxlength="5" placeholder="A B C D E" autocomplete="off" />
+            <button class="secondary-button full-button" id="joinButton" type="button"><span>Kod bilan qo'shilish</span><span>→</span></button>
+          </article>
+        </div>
+        <div class="home-footnote"><span>⌨</span> Bepul o'yna <b>·</b> Ro'yxatdan o'tish shart emas <b>·</b> Eng ko'pi bilan 8 o'yinchi</div>
+      </section>
+
+      <section class="view" id="lobbyView">
+        <div class="view-heading">
+          <button class="back-button" id="leaveLobbyButton" type="button">← <span>Bosh sahifa</span></button>
+          <div class="eyebrow"><span class="eyebrow-line"></span> STARTGA TAYYORLAN</div>
+          <h1>O'yinchilar <span>xonasi</span></h1>
+          <p class="hero-copy">Do'stlaringni taklif qil. Hamma tayyor bo'lsa, poygani boshlang.</p>
+        </div>
+        <article class="room-card">
+          <div class="room-share">
+            <div class="room-code-panel"><div class="field-label">5 HARFLI XONA KODI</div><div class="room-code-line"><strong id="displayRoomCode">-----</strong><button class="copy-button" id="copyCodeButton" type="button">Kodni nusxalash</button></div></div>
+            <div class="share-actions"><div class="share-hint">Do'stlaring shu 5 harfli kodni<br />va o'z ismini kiritsin</div><button class="copy-button" id="copyInviteButton" type="button">Taklif havolasini nusxalash</button></div>
+          </div>
+          <div class="room-divider"></div>
+          <div class="players-heading"><span>O'YINCHILAR</span><span id="playerCount">0 / 8</span></div>
+          <div class="player-list" id="playerList"></div>
+          <div class="room-footer"><span id="lobbyStatus">O'yinchilar kutilmoqda...</span><button class="primary-button start-button" id="startButton" type="button" disabled><span>Poygani boshlash</span><span>→</span></button></div>
+        </article>
+      </section>
+
+      <section class="view" id="raceView">
+        <div class="race-topline"><span class="race-live"><i></i> JONLI POYGA</span><span class="race-room">XONA <b id="raceRoomCode">-----</b></span></div>
+        <div class="race-title"><div class="eyebrow"><span class="eyebrow-line"></span> BARMOQLARINGNI ISHGA SOL</div><h1>Hozir <span>poyga!</span></h1></div>
+        <div class="countdown-overlay" id="countdownOverlay" aria-live="assertive"><span id="countdownNumber">3</span></div>
+        <div class="race-track" id="raceTrack"></div>
+        <article class="typing-card">
+          <div class="typing-toolbar"><span><i class="live-dot"></i> STARTGA TAYYOR</span><span>INGLIZCHA <b>·</b> TABIAT</span></div>
+          <div class="quote-text" id="quoteText"></div>
+          <textarea id="typingInput" class="typing-input" rows="2" placeholder="Poyga boshlanishini kuting..." aria-label="Matnni tez yozing" disabled spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <div class="typing-footer"><span>TO'G'RI YOZISHGA E'TIBOR BER</span><span id="raceTimer">00:00</span></div>
+        </article>
+        <p class="race-tip">Tezlik emas, <strong>aniqlik</strong> yutqazmaydi. Matnni yuqoridagi tartibda yozing.</p>
+      </section>
+
+      <section class="view" id="resultsView">
+        <div class="results-heading"><div class="eyebrow"><span class="eyebrow-line"></span> POYGA YAKUNLANDI</div><h1>Bugun kim <span>eng tez?</span></h1><p class="hero-copy">Ajoyib bellashuv! Natijalar mana.</p></div>
+        <div class="podium" id="podium"></div>
+        <article class="results-card"><div class="players-heading"><span>TO'LIQ NATIJALAR</span><span id="resultCount"></span></div><div id="resultsList"></div></article>
+        <button class="primary-button play-again-button" id="playAgainButton" type="button"><span>Yana poyga tashkil qilish</span><span>↗</span></button>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <footer><span>© 2026 TYPERUSH</span><span>MAHORATNI OSHIR. MARRAGA YET.</span></footer>
+  </body>
+</html>
